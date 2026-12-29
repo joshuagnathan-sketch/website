@@ -12,10 +12,11 @@ import hashlib
 import json
 import os
 import sys
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 
 TEXT = "© JGN Photography"
-VERSION = 2          # bump to re-render every photo (e.g. after changing TEXT)
+VERSION = 3          # bump to re-render every photo (e.g. after changing TEXT)
+BRIGHT = 150         # backgrounds brighter than this (0-255) get dark text
 MAX_SIDE = 2400      # longest side on the website, in pixels
 EXTS = (".jpg", ".jpeg", ".png", ".webp")
 TURNS = {"clockwise": 270, "counterclockwise": 90, "upside-down": 180}
@@ -41,12 +42,17 @@ def stamp(img):
     x = w - margin - (box[2] - box[0]) - box[0]
     y = h - margin - (box[3] - box[1]) - box[1]
 
-    # A soft shadow keeps the white text readable on bright skies.
-    shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).text((x, y), TEXT, font=f, fill=(0, 0, 0, 110))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(max(1, f.size // 12)))
-    text = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(text).text((x, y), TEXT, font=f, fill=(255, 255, 255, 170))
+    # White text on most photos, dark text on bright ones (snow, pale skies),
+    # with a soft glow of the opposite colour so it reads on mixed backgrounds.
+    behind = img.crop((x + box[0], y + box[1], x + box[2], y + box[3])).convert("L")
+    bright = ImageStat.Stat(behind).mean[0] > BRIGHT
+    ink, glow = ((20, 20, 20), (255, 255, 255)) if bright else ((255, 255, 255), (0, 0, 0))
+    shadow = Image.new("RGBA", img.size, glow + (0,))
+    ImageDraw.Draw(shadow).text((x, y), TEXT, font=f, fill=glow + (190,),
+                                stroke_width=max(1, f.size // 16), stroke_fill=glow + (190,))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(max(1, f.size // 10)))
+    text = Image.new("RGBA", img.size, ink + (0,))
+    ImageDraw.Draw(text).text((x, y), TEXT, font=f, fill=ink + (205,))
     return Image.alpha_composite(Image.alpha_composite(img, shadow), text)
 
 
@@ -122,6 +128,11 @@ def main(root="."):
                 os.remove(os.path.join(originals, name))
     with open(state_path, "w", encoding="utf-8") as fh:
         json.dump(state, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+    # The site adds these short codes to photo addresses, so browsers fetch the
+    # new version of a photo right away instead of showing an old saved copy.
+    with open(os.path.join(root, "content", "stamps.json"), "w", encoding="utf-8") as fh:
+        json.dump({n: s["output"][:8] for n, s in state.items()}, fh, indent=1, sort_keys=True)
         fh.write("\n")
     print(changed and f"{changed} photo(s) updated." or "Nothing to do.")
 
