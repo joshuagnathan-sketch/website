@@ -36,7 +36,7 @@ jobs:
             git reset --hard origin/main
             git clean -fdq images originals
             python .github/scripts/watermark.py
-            git add -A images originals .github/watermarked.json
+            git add -A images originals content/stamps.json .github/watermarked.json
             git diff --cached --quiet && exit 0
             git commit -m "Prepare new photos (turn, resize, watermark)"
             git push origin HEAD:main && exit 0
