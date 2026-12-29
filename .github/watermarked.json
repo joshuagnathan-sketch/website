@@ -1,4 +1,24 @@
 {
+ "IMG_0187 copy.webp": {
+  "output": "4e8c774d3e0554926595da6a77c5ff97b5a808209e0169b9002e7db8921a6996",
+  "turn": "none",
+  "version": 2
+ },
+ "IMG_0360 copy.webp": {
+  "output": "cd5764d34ff53a07496660382fad4a1ae2580075f2c00c9c0deb17c69cb807b6",
+  "turn": "none",
+  "version": 2
+ },
+ "IMG_0522 copy 2.webp": {
+  "output": "c2a0edb0d16b5d5d7515ccf65ff4ffa26ef5a4a113ec36a8aec402af532a0b25",
+  "turn": "none",
+  "version": 2
+ },
+ "IMG_0837 copy.webp": {
+  "output": "360abaeca9360f3f40e91c46d83895479d000f012df16ecd42ceee1920f53c7d",
+  "turn": "none",
+  "version": 2
+ },
  "IMG_2516 copy.webp": {
   "output": "0a78457dbec06125c829a94a810362fb01696f86351eb4a49f6e44cd72e6f2e2",
   "turn": "clockwise",
@@ -82,6 +102,16 @@
  "IMG_9092 copy.webp": {
   "output": "691a13fc9067e33649bb5961f1dfaf5034714d1de9e3f385d740f451dae4c6ea",
   "turn": "clockwise",
+  "version": 2
+ },
+ "IMG_9431 copy.webp": {
+  "output": "67f29d1ae0ca2a06dac11b76b5e3e18b36a825cab8e09b0d7db276d50a89b2bf",
+  "turn": "none",
+  "version": 2
+ },
+ "IMG_9693 copy.webp": {
+  "output": "a8719da5769485466e74a5db4ec06844343ab367fca59e6ece976bfb82d75eb3",
+  "turn": "none",
   "version": 2
  },
  "IMG_9809 copy.webp": {
