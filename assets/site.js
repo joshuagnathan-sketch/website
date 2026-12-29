@@ -26,13 +26,21 @@
     });
     return frag;
   }
-  function load(name) {
+  function get(name) {
     return fetch('/content/' + name + '.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; });
   }
+  // Codes that change whenever a photo file changes (written by the watermark script).
+  // They go on the end of photo addresses so browsers never show an outdated copy.
+  var stamps = {}, stampsReady = get('stamps').then(function (s) { stamps = s || {}; });
+  function load(name) { return Promise.all([get(name), stampsReady]).then(function (r) { return r[0]; }); }
   function $(sel) { return document.querySelector(sel); }
-  function imgSrc(p) { return p ? encodeURI(p) : ''; }
+  function imgSrc(p) { 
+    if (!p) return '';
+    var code = stamps[String(p).split('/').pop()];
+    return encodeURI(p) + (code ? '?v=' + code : '');
+  }
   // An <img> that fades in once it has loaded.
   function photo(src, alt, attrs) {
     var img = el('img', Object.assign({ src: imgSrc(src), alt: alt || '', loading: 'lazy', decoding: 'async', class: 'fade', draggable: 'false' }, attrs || {}));
