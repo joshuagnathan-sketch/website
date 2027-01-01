@@ -39,6 +39,11 @@
   "turn": "clockwise",
   "version": 3
  },
+ "IMG_4796 - Copy.webp": {
+  "output": "fd4ac04d12c467c914d34d577b65880499583a3d6a17dbb8a490090527d05e99",
+  "turn": "none",
+  "version": 3
+ },
  "IMG_6618 copy.jpg": {
   "output": "577a40cc733b42c9f5a8d4bd70f28e2cc2bb4b3a10a2d5186744a1d3cebb5656",
   "turn": "none",
@@ -81,6 +86,11 @@
  },
  "IMG_8056_1 copy final.webp": {
   "output": "a4b7f87d6806f31c87a4d812551091f3a8fd26d8602f5a897aaa5d2231f2f3a5",
+  "turn": "none",
+  "version": 3
+ },
+ "IMG_8247.webp": {
+  "output": "8ce52fcddf0ca44a4753641de7abafcc76868b97a5a7bddb819890692a5333f3",
   "turn": "none",
   "version": 3
  },
